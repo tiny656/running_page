@@ -3,13 +3,13 @@ import { totalStat } from '@assets/index';
 import { loadSvgComponent } from '../../utils/svgUtils';
 import { initSvgColorAdjustments } from '../../utils/colorUtils';
 
-// Lazy load both github.svg, grid.svg and miles.svg
+// Lazy load github.svg, grid.svg and miles-dark.svg
 const GithubSvg = lazy(() => loadSvgComponent(totalStat, './github.svg'));
 const GridSvg = lazy(() => loadSvgComponent(totalStat, './grid.svg'));
 const MilesSvg = lazy(() =>
   loadSvgComponent(
     totalStat,
-    'https://raw.githubusercontent.com/tiny656/miles/master/miles.svg'
+    'https://raw.githubusercontent.com/tiny656/miles/master/miles-dark.svg'
   )
 );
 

@@ -10,6 +10,7 @@ import {
 } from 'recharts';
 import type { Activity } from '../types';
 import { useLocale } from '../hooks/useLocale';
+import { useTheme } from '../hooks/useTheme';
 import { formatPace } from '../hooks/useActivities';
 import {
   groupSummary,
@@ -25,6 +26,10 @@ const panel =
   'rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 sm:p-6';
 const number = (value: number) =>
   value.toLocaleString(undefined, { maximumFractionDigits: 2 });
+const MILES_SVG_DARK =
+  'https://raw.githubusercontent.com/tiny656/miles/master/miles-dark.svg';
+const MILES_SVG_LIGHT =
+  'https://raw.githubusercontent.com/tiny656/miles/master/miles-light.svg';
 
 function SummaryCard({
   activities,
@@ -195,6 +200,7 @@ export function SummaryPage({
   onSelectActivity: (a: Activity) => void;
 }) {
   const { locale, t } = useLocale();
+  const { dark } = useTheme();
   const zh = locale === 'zh';
   const [period, setPeriod] = useState<SummaryPeriod>('month');
   const [sport, setSport] = useState('all');
@@ -327,6 +333,33 @@ export function SummaryPage({
               onSelectActivity={onSelectActivity}
             />
           ))}
+          {period === 'life' && (
+            <article className={panel}>
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-lg font-semibold">
+                  {zh ? '历程曲线 · Miles' : 'Distance History · Miles'}
+                </h2>
+                <a
+                  href="https://github.com/tiny656/miles"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-[var(--color-muted)] transition-colors hover:text-[var(--color-text)]"
+                >
+                  tiny656/miles ↗
+                </a>
+              </div>
+              <img
+                src={dark ? MILES_SVG_DARK : MILES_SVG_LIGHT}
+                alt={
+                  zh
+                    ? '跑步累计里程、心率与配速分布图'
+                    : 'Running distance history, heart rate, and pace distributions'
+                }
+                loading="lazy"
+                className="h-auto w-full rounded-xl"
+              />
+            </article>
+          )}
         </div>
       )}
       {groups.length > limit && (
