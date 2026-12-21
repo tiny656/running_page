@@ -9,11 +9,6 @@ interface ISiteMetadataResult {
   }[];
 }
 
-const getBasePath = () => {
-  const baseUrl = import.meta.env.BASE_URL;
-  return baseUrl === '/' ? '' : baseUrl;
-};
-
 const data: ISiteMetadataResult = {
   siteTitle: 'RealTiny656 Run',
   siteUrl: 'https://tiny656.github.io/running_page/',
@@ -22,7 +17,7 @@ const data: ISiteMetadataResult = {
   navLinks: [
     {
       name: 'Summary',
-      url: `${getBasePath()}/summary`,
+      url: '/summary',
     },
     {
       name: 'Github',
